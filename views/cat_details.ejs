@@ -1,0 +1,68 @@
+
+    <%- include("header.ejs") %>
+
+    
+    <!-- Start New Arrivals Product Area  -->
+        <div class="axil-new-arrivals-product-area fullwidth-container bg-color-white axil-section-gap pb--0">
+            <div class="container ml--xxl-0">
+                <div class="product-area pb--50">
+                    <div class="section-title-wrapper">
+                        <span class="title-highlighter highlighter-primary"><i class="far fa-shopping-basket"></i> This Week’s</span>
+                        <h2 class="title">New Arrivals</h2>
+                    </div>
+                    <div class="new-arrivals-product-activation slick-layout-wrapper--15 axil-slick-arrow  arrow-top-slide">
+                          
+                         <% products.forEach(product =>{ %>
+
+                        <div class="slick-single-layout">
+                            <div class="axil-product product-style-four">   
+                                <div class="thumbnail">
+                                    <a href="single-product.html">
+
+                                        <img style="height: 300px; width: 300px; background-color: white;" src="/static/assets/kartik_images/<%= product.pr_image %>" >
+                                       
+                                        <!-- <img data-sal="fade" data-sal-delay="100" data-sal-duration="1500"  style="height: 300px; width: 300px;" src="/static/assets/kartik_images/<%= product.pr_image %>" alt="Product Images"/> -->
+                                    </a>
+                                    <div class="label-block label-right">
+                                        <div class="product-badget"><%= parseInt( 100-( product.pr_sale_price/product.pr_price)*100)%> OFF</div>
+                                    </div>
+                                    <div class="product-hover-action">
+                                        <ul class="cart-action">
+                                            <li class="wishlist"><a href="wishlist.html"><i class="far fa-heart"></i></a></li>
+
+                                            <%if(login_status){%>
+
+                                                <li class="select-option"><a href="/add_cart">Add to Cart</a></li>
+                                           <% }else{%>
+
+                                            <li class="select-option"><a href="/login">Add to Cart</a></li>
+                                            
+                                           <% }%>
+                                            <li class="quickview"><a href="#" data-bs-toggle="modal" data-bs-target="#quick-view-modal"><i class="far fa-eye"></i></a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="product-content">
+                                    <div class="inner">
+                                        <h5 class="title"><a href="/product_details/<%= product.pr_alias %>"><%= product.pr_name %></a></h5>
+                                        <div class="product-price-variant">
+                                            <span class="price current-price"><%= product.pr_sale_price %></span>
+                                            <span class="price old-price"><%= product.pr_price %></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                       <%})%>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End New Arrivals Product Area  -->
+
+       
+
+
+    <%- include("footer.ejs") %>
