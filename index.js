@@ -46,6 +46,10 @@ app.get("/home" ,async (req ,res)=>{
 
 });
 
+app.get("/", (req, res) => {
+    res.redirect("/home");
+});
+
 app.get("/product_details/:alias" ,async (req ,res)=>{
       
     let alias =req.params.alias;
