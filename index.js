@@ -24,6 +24,10 @@ app.set("views",path.join(__dirname,"views"));
 
 app.use("/static" ,express.static(path.join(__dirname , "public")))
 
+app.get("/", (req, res) => {
+    res.redirect("/home");
+});
+
 app.get("/home" ,async (req ,res)=>{
       
     await client.connect();
@@ -46,9 +50,7 @@ app.get("/home" ,async (req ,res)=>{
 
 });
 
-app.get("/", (req, res) => {
-    res.redirect("/home");
-});
+
 
 app.get("/product_details/:alias" ,async (req ,res)=>{
       
