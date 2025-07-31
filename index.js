@@ -8,7 +8,7 @@ let session =require ("express-session")
 
 app=express()
 
-let client = new MongoClient("mongodb://localhost:27017/")
+let client = new MongoClient("mongodb+srv://ginni8719:123%40Heights@cluster0.rrf3i17.mongodb.net/")
 
 
 app.use(session({
@@ -17,8 +17,10 @@ app.use(session({
     saveUninitialized:false
 }));
 
-app.set("views",path.join(__dirname,"views"));
 app.set("view engine" ,"ejs");
+
+app.set("views",path.join(__dirname,"views"));
+
 
 app.use("/static" ,express.static(path.join(__dirname , "public")))
 
