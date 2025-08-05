@@ -2,7 +2,7 @@ let express = require("express")
 
 let path = require("path")
 
-let{MongoClient} =require("mongodb")
+let{MongoClient , ObjectId } =require("mongodb")
 
 let session =require ("express-session")
 
@@ -24,9 +24,7 @@ app.set("views",path.join(__dirname,"views"));
 
 app.use("/static" ,express.static(path.join(__dirname , "public")))
 
-app.get("/", (req, res) => {
-    res.redirect("/home");
-});
+
 
 app.get("/home" ,async (req ,res)=>{
       
@@ -42,11 +40,17 @@ app.get("/home" ,async (req ,res)=>{
 
     let user = "";
 
+    let cart_item ="";
+
     if(req.session.user){
         login_status = true;
         user =req.session.user
+
+        let cart =db.collection("cart");
+
+        cart_item =await cart.find({email : req.session.user.email}).toArray();
     }
-    res.render("home" , {products:products ,cats:cats , login_status : login_status , user : user })
+    res.render("home" , {products:products ,cats:cats , login_status : login_status , user : user ,cart_item:cart_item })
 
 });
 
@@ -159,6 +163,84 @@ app.get("/logout" , (req ,res)=>{
     res.redirect("/home")
 
 });
+
+app.get("/add_cart/:id" ,async(req ,res )=>{
+
+    let id = parseInt(req.params.id);
+    await client.connect()
+
+    let db = client.db("garima_db")
+    let product =db.collection("cloth")
+
+    let resp = await product.find({id:id}).toArray();
+
+    let user = req.session.user;
+
+    let email = user.email;
+
+    let cart_item ={
+        pr_name : resp[0].pr_name,
+        pr_image : resp[0].pr_image,
+        pr_sale_price : resp[0].pr_sale_price,
+        email :email 
+    }
+
+    let cart =db.collection("cart");
+
+    await cart.insertOne(cart_item);
+
+    res.redirect("/home")
+
+});
+
+app.get("/removecart/:id" ,async(req ,res )=>{
+
+    let id = req.params.id ;
+
+    await client.connect();
+
+    let db = client.db("garima_db")
+
+    let cart =db.collection("cart")
+
+    await cart.deleteOne({_id : ObjectId.createFromHexString(id)})
+
+    res.redirect("/home")
+
+});
+app.get("/viewcart" ,async(req ,res )=>{
+
+   await client.connect();
+    let db= client.db("garima_db");
+   
+    let collection1 = db.collection("category")
+   
+    let cats=await collection1.find().toArray()
+
+    let login_status =false ;
+
+    let user = "";
+
+    let cart_item ="";
+
+    if(req.session.user){
+        login_status = true;
+        user =req.session.user
+
+        let cart =db.collection("cart");
+
+        cart_item =await cart.find({email : req.session.user.email}).toArray();
+    }
+    res.render("viewcart" , {cats:cats , login_status : login_status , user : user ,cart_item:cart_item })
+
+
+
+    
+
+    
+
+});
+
 
 
 app.listen(9000) 
