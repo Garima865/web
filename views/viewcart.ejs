@@ -24,10 +24,10 @@
                             </thead>
                             <tbody>
 
-                                <% cart_item.forEach(item => { %>
+                                <% let sum = 0 ; cart_item.forEach(item => { sum = sum + item.pr_sale_price %>
                               
                                 <tr>
-                                    <td class="product-remove"><a href="#" class="remove-wishlist"><i class="fal fa-times"></i></a></td>
+                                    <td class="product-remove"><a href="/removecart/<%= item._id %>" class="remove-wishlist"><i class="fal fa-times"></i></a></td>
                                     <td class="product-thumbnail"><a href="single-product.html"><img src="/static/assets/kartik_images/<%= item.pr_image %>" alt="Digital Product"></a></td>
                                     <td class="product-title"><a href="single-product.html"><%= item.pr_name%></a></td>
                                     <td class="product-price" data-title="Price"><span class="currency-symbol">$</span><%= item.pr_sale_price %></td>
@@ -45,6 +45,15 @@
                             </tbody>
                         </table>
                     </div>
+
+                    <script>
+                        function abc(am){
+                        let total = parseInt(am.value) + parseInt(<%=sum%>) + parseInt(<%=sum *(18/100)%>) ;
+                        document.getElementById("total").innerHTML ="$" + total
+
+
+                        }
+                    </script>
                     <div class="cart-update-btn-area">
                         <div class="input-group product-cupon">
                             <input placeholder="Enter coupon code" type="text">
@@ -65,32 +74,32 @@
                                         <tbody>
                                             <tr class="order-subtotal">
                                                 <td>Subtotal</td>
-                                                <td>$117.00</td>
+                                                <td>$<%=sum%></td>
                                             </tr>
                                             <tr class="order-shipping">
                                                 <td>Shipping</td>
                                                 <td>
                                                     <div class="input-group">
-                                                        <input type="radio" id="radio1" name="shipping" checked>
+                                                        <input onclick="abc(this)" type="radio" id="radio1" name="shipping" value="0" checked>
                                                         <label for="radio1">Free Shippping</label>
                                                     </div>
                                                     <div class="input-group">
-                                                        <input type="radio" id="radio2" name="shipping">
+                                                        <input onclick="abc(this)" type="radio" id="radio2" name="shipping" value="35">
                                                         <label for="radio2">Local: $35.00</label>
                                                     </div>
                                                     <div class="input-group">
-                                                        <input type="radio" id="radio3" name="shipping">
+                                                        <input onclick="abc(this)" type="radio" id="radio3" name="shipping" value="12">
                                                         <label for="radio3">Flat rate: $12.00</label>
                                                     </div>
                                                 </td>
                                             </tr>
                                             <tr class="order-tax">
-                                                <td>State Tax</td>
-                                                <td>$8.00</td>
+                                                <td>GST TAX</td>
+                                                <td>$<%=sum*(18/100)%></td>
                                             </tr>
                                             <tr class="order-total">
                                                 <td>Total</td>
-                                                <td class="order-total-amount">$125.00</td>
+                                                <td id="total" class="order-total-amount">$125.00</td>
                                             </tr>
                                         </tbody>
                                     </table>

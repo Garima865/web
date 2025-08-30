@@ -109,7 +109,7 @@
                             </div>
                             <ul class="mainmenu">
                                 <li class="menu-item-has-children">
-                                    <a href="#">Home</a>
+                                    <a href="/home">Home</a>
                                     <ul class="axil-submenu">
                                         <li><a href="index-1.html">Home - Electronics</a></li>
                                         <li><a href="index-2.html">Home - NFT</a></li>
@@ -125,7 +125,7 @@
                                     <ul class="axil-submenu">
                                           
                                         <% cats.forEach( cat =>{ %>
-                                            <li><a href="/cat_details/<%=cat.id%>"><%= cat.cat_name%></a></li>
+                                            <li><a href="/cat_details/<%= cat.id%>"><%= cat.cat_name%></a></li>
 
                                         <%}) %>
                                     
@@ -134,7 +134,9 @@
                                 <li class="menu-item-has-children">
                                     <a href="#">Pages</a>
                                     <ul class="axil-submenu">
-                                        <li><a href="wishlist.html">Wishlist</a></li>
+                                        <li><a href="#">Wishlist</a></li>
+
+
                                         <li><a href="cart.html">Cart</a></li>
                                         <li><a href="checkout.html">Checkout</a></li>
                                         <li><a href="my-account.html">Account</a></li>
@@ -174,7 +176,7 @@
                                 </a>
                             </li>
                             <li class="wishlist">
-                                <a href="wishlist.html">
+                                <a href="/add_wishlist">
                                     <i class="flaticon-heart"></i>
                                 </a>
                             </li>
@@ -197,7 +199,7 @@
                                             </li>
                                        <% } %>
                                         <li>
-                                            <a href="my-account.html">My Account</a>
+                                            <a href="/myaccount">My Account</a>
                                         </li>
                                         <li>
                                             <a href="#">Initiate return</a>
